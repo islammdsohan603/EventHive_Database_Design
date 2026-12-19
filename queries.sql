@@ -72,25 +72,26 @@ ORDER BY
 -- Query 4
 
 -- Ticket sales and revenue
+
 select
   e.id as event_id,
   e.title,
- count(*) as confirmed_bookings,
+  count(*) as confrimed_bookings,
   sum(b.tickets_booked) as tickets_sold,
   sum(b.total_price) as revenue
- 
 from
   bookings as b
-  join events as e on e.id = b.event_id
-
- where b.status='confirmed'
-
-group by e.id,e.title
-having count(*)>2
-
-order by revenue desc,event_id asc
-
-
+  inner join events as e on e.id = b.event_id
+where
+  b.status = 'confirmed'
+group by
+  e.id,
+  e.title
+having
+  count(*) > 2
+order by
+  revenue desc,
+  event_id asc
 
 
 
