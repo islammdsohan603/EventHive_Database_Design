@@ -1,70 +1,32 @@
 
+--  EventHive — Database SQL Queries
+-- Database: PostgreSQL
+-- Tables used: users, events, bookings
+
+-- Query 1 
+
+-- Booking history for all attendees, including event details and booking status.
+
+SELECT
+    b.id AS booking_id,
+    u.name AS attendee_name,
+    e.id AS event_id,
+    e.title AS event_title,
+    b.tickets_booked AS tickets_booked,
+    b.total_price AS total_price,
+    b.status AS status
+
+FROM bookings AS b
+
+INNER JOIN users AS u
+    ON u.id = b.attendee_id
+
+INNER JOIN events AS e
+    ON e.id = b.event_id
+
+ORDER BY b.id ASC;
+
+ 
 
 
-CREATE TABLE users (
-    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'attendee'
-        CHECK (role IN ('attendee', 'organizer')),
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-
- CREATE TABLE events (
-    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    title VARCHAR(200) NOT NULL,
-    description TEXT NOT NULL,
-    category VARCHAR(50) NOT NULL,
-    event_date TIMESTAMPTZ NOT NULL,
-    location VARCHAR(200) NOT NULL,
-
-    total_seats INTEGER NOT NULL
-        CHECK (total_seats > 0),
-
-    available_seats INTEGER NOT NULL
-        CHECK (available_seats BETWEEN 0 AND total_seats),
-
-    price NUMERIC(10, 2) NOT NULL
-        CHECK (price >= 0),
-
-    organizer_id INTEGER NOT NULL,
-
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_users_organizer_id
-        FOREIGN KEY (organizer_id)
-        REFERENCES users(id)
-);
-
-
-CREATE TABLE bookings (
-    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-
-    event_id INTEGER NOT NULL,
-    attendee_id INTEGER NOT NULL,
-
-    tickets_booked INTEGER NOT NULL
-        CHECK (tickets_booked >= 1),
-
-    total_price NUMERIC(10, 2) NOT NULL
-        CHECK (total_price >= 0),
-
-    status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
-        CHECK (status IN ('confirmed', 'cancelled')),
-
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_event_id_bookings
-        FOREIGN KEY (event_id)
-        REFERENCES events(id),
-
-    CONSTRAINT fk_attendee_id_bookings
-        FOREIGN KEY (attendee_id)
-        REFERENCES users(id)
-);
 
