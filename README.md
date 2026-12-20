@@ -488,7 +488,7 @@ So, INNER JOIN returns only matching rows, while LEFT JOIN keeps all rows from t
 
 ## Viva Video
 
-**Video submission link:** Add the publicly accessible Google Drive or unlisted YouTube link after recording the viva.
+**Video submission link:** https://drive.google.com/file/d/1moHy6X67lhpcg1kpjZQUK6vhKqGI4R9T/view?usp=sharing
 
 > The DrawSQL link above is the database ERD, not the viva recording.
 
